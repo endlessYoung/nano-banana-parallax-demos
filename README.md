@@ -1,6 +1,6 @@
 # Nano Banana Parallax · 4K 2.5D 视差叙事 Demo 展厅
 
-基于 Google 开源 [\`nano-banana-parallax\`](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) 工程规范构建的三套 4K（\`3840 × 2160\`）多平面 2.5D 滚轮叙事交互网站。  
+基于 Google 开源 [`nano-banana-parallax`](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) 工程规范构建的三套 4K（`3840 × 2160`）多平面 2.5D 滚轮叙事交互网站。  
 支持**鼠标跟随三平面反向视差**、**首屏 Z 轴夹心大标题**、**单向物理转场**与**零构建纯静态运行**。
 
 > **在线展厅总入口（GitHub Pages）**：https://endlessyoung.github.io/nano-banana-parallax-demos/
@@ -42,7 +42,7 @@
 ## Demo A · 帕米尔 3800 暗夜天文观测站
 
 - **在线体验**：https://endlessyoung.github.io/nano-banana-parallax-demos/kazan-3800/
-- **视觉与转场亮点**：首屏雪峰与圆顶 Z 轴夹心大标题 → 金属圆顶双门对开 → 石柱单向 \`clip-path\` 擦除 → 望远镜目镜平滑穿洞缩放进入银河极夜。
+- **视觉与转场亮点**：首屏雪峰与圆顶 Z 轴夹心大标题 → 金属圆顶双门对开 → 石柱单向 `clip-path` 擦除 → 望远镜目镜平滑穿洞缩放进入银河极夜。
 
 <p align="center">
   <a href="https://endlessyoung.github.io/nano-banana-parallax-demos/kazan-3800/">
@@ -125,14 +125,14 @@
 
 ## 核心工程特性
 
-- **三平面纵深与首屏 Z 轴夹心**：统一 \`16:9\` 共享过扫描容器（\`108vw / 108dvh\`），封面主标题夹在远景底图（\`z-scene\`）与中/近景透明前景层（\`z-mid\` / \`z-near\`）之间。
+- **三平面纵深与首屏 Z 轴夹心**：统一 `16:9` 共享过扫描容器（`108vw / 108dvh`），封面主标题夹在远景底图（`z-scene`）与中/近景透明前景层（`z-mid` / `z-near`）之间。
 - **鼠标跟随 2.5D 反向视差**：桌面端轻移鼠标即可实时驱动远景、标题、中景、近景按不同倍率反向位移，呈现自然立体景深。
-- **单向物理转场**：全部章节衔接采用单向物理动量（双门对开、门帘掀起、珊瑚礁水平下潜、砖柱单向 \`clip-path\` 擦除与平滑 \`aperture-zoom\` 穿洞缩放）。
-- **4K RGBA 管线与对比度审计**：全部 36 张 4K WebP 分层均经过 RGBA 色溢保护清洗，并通过 Playwright 多视口（\`1440×900\` & \`1366×768\`）逐像素 WCAG 对比度审计（\`8/8\` 全部通过）。
+- **单向物理转场**：全部章节衔接采用单向物理动量（双门对开、门帘掀起、珊瑚礁水平下潜、砖柱单向 `clip-path` 擦除与平滑 `aperture-zoom` 穿洞缩放）。
+- **4K RGBA 管线与对比度审计**：全部 36 张 4K WebP 分层均经过 RGBA 色溢保护清洗，并通过 Playwright 多视口（`1440×900` & `1366×768`）逐像素 WCAG 对比度审计（`8/8` 全部通过）。
 
 ## 目录结构
 
-\`\`\`text
+```text
 .
 ├── index.html             # 三套 Demo 总展厅入口
 ├── parallax-stage.css     # 固定视口舞台与过扫描布局样式
@@ -141,12 +141,12 @@
 ├── kazan-3800/            # Demo A：帕米尔暗夜天文观测站
 ├── qingyao-kiln/          # Demo B：景德镇柴烧陶艺工坊
 └── mariana-10900/         # Demo C：马里亚纳深海分层纸雕图鉴
-\`\`\`
+```
 
 ## 本地运行
 
-纯静态零依赖，直接双击任意目录中的 \`index.html\` 即可体验，或启动本地静态服务：
+纯静态零依赖，直接双击任意目录中的 `index.html` 即可体验，或启动本地静态服务：
 
-\`\`\`bash
+```bash
 npx serve .
-\`\`\`
+```
