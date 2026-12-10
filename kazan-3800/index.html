@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAZAN 3800 · 帕米尔暗夜观测站</title>
+<link rel="stylesheet" href="../parallax-stage.css">
+<style>
+  :root {
+    --bg-base: #070d1a;
+    --ink-main: #f4f1e8;
+    --cover-ink: #f4f1e8;
+    --cover-sub-ink: #c9d5e6;
+    --cover-tracking: 0.06em;
+    --header-ink: #f4f1e8;
+    --beat-ink: #f4f1e8;
+    --beat-body-ink: #edf1f7;
+    --accent: #e09b52;
+    --accent-ink: #11151d;
+    --btn-bg: rgba(11, 18, 30, 0.92);
+    --btn-border: rgba(46, 62, 88, 0.9);
+    --btn-ink: #f4f1e8;
+    --modal-bg: #0f1726;
+    --modal-border: #2a3a52;
+    --modal-ink: #f4f1e8;
+  }
+  /* SKILL.md feathered radial-gradient veil for specular highlights & twilight sky */
+  #corner-header[data-scene="scene-3"] .brand-mark {
+    position: relative;
+    z-index: 1;
+  }
+  #corner-header[data-scene="scene-3"] .brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: -36px -52px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(6, 10, 18, 0.95) 55%, rgba(6, 10, 18, 0));
+    pointer-events: none;
+  }
+  #beat-4 {
+    isolation: isolate;
+  }
+  #beat-4::before {
+    content: "";
+    position: absolute;
+    inset: -64px -88px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(8, 14, 26, 0.82) 48%, rgba(8, 14, 26, 0));
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage-loader">正在加载 4K 观测站图层...</div>
+
+<header id="corner-header" inert>
+  <button class="brand-mark" data-scroll-top>KAZAN 3800</button>
+  <div class="header-actions">
+    <button class="cta-btn" data-open-dialog="dlg-optics">光学规格</button>
+    <button class="cta-btn primary" data-open-dialog="dlg-visit">暗夜预约</button>
+  </div>
+</header>
+
+<div id="stage">
+  <div class="stage-canvas">
+    <!-- Scene 1: Cover with Z-sandwiched title -->
+    <section id="scene-1" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s1-scene-3840.webp" alt="帕米尔高原暮色群峰">
+      <div class="layer-cover-title">
+        <h1 class="cover-title">KAZAN 3800</h1>
+        <div class="cover-sub">帕米尔暗夜光学观测站 · 海拔 3800 米</div>
+      </div>
+      <img class="layer layer-mid" src="assets/layers/s1-mid-3840.webp" alt="拉丝铝制观测穹顶">
+      <img class="layer layer-near" src="assets/layers/s1-near-3840.webp" alt="清水混凝土风挡墙">
+    </section>
+
+    <!-- Scene 2: Midground subject separation -->
+    <section id="scene-2" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s2-scene-3840.webp" alt="观测大厅与折射望远镜">
+      <img class="layer layer-mid" src="assets/layers/s2-mid-3840.webp" alt="琥珀色星图控制台">
+      <img class="layer layer-near" src="assets/layers/s2-near-3840.webp" alt="近景钢索与测温仪">
+    </section>
+
+    <!-- Scene 3: Window / aperture split (100% Banana Milky Way + macro eyepiece) -->
+    <section id="scene-3" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s3-scene-3840.webp" alt="高原银河核心与雪线">
+      <img class="layer layer-near" src="assets/layers/s3-near-3840.webp" alt="环形望远镜目镜孔径">
+    </section>
+
+    <!-- Scene 4: Dawn Finale (Banana photorealistic parapet + Pamir peaks) -->
+    <section id="scene-4" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s4-scene-3840.webp" alt="高原黎明观测站全景">
+    </section>
+
+    <!-- Transition overlays -->
+    <img id="wipe-doors-l" class="wipe-layer" src="assets/layers/w1-doors-left-3840.webp" alt="">
+    <img id="wipe-doors-r" class="wipe-layer" src="assets/layers/w1-doors-right-3840.webp" alt="">
+    <img id="wipe-col" class="wipe-layer" src="assets/layers/w2-column-3840.webp" alt="">
+  </div>
+</div>
+
+<!-- Chapter Copy Layer -->
+<div class="copy-layer">
+  <article id="beat-2" class="copy-beat pos-top-left">
+    <h2>干冷大气下的微角秒追踪</h2>
+    <p>海拔三千八百米将水汽压至极低，全封闭温控圆顶与赤道仪协同工作，在零下二十度夜风中保持稳定导星。</p>
+  </article>
+
+  <article id="beat-3" class="copy-beat pos-center-top">
+    <h2>穿过双层镜组直视银心尘埃</h2>
+    <p>两米口径主镜配低色散改正镜，在无月晴夜将 21.8 星等暗夜背景完整收录进冷端传感器。</p>
+  </article>
+
+  <article id="beat-4" class="copy-beat pos-top-left">
+    <h2>在黎明闭合天窗之前留存数据</h2>
+    <p>每晚自动归档原始光谱帧与视宁度日志，向科研课题组与暗夜驻留访客开放预约。</p>
+    <div class="beat-actions">
+      <button class="cta-btn primary" data-open-dialog="dlg-visit">预约驻留时段</button>
+      <button class="cta-btn" data-open-dialog="dlg-optics">查看光学参数</button>
+    </div>
+  </article>
+</div>
+
+<div id="scroll-track" aria-hidden="true"></div>
+
+<dialog id="dlg-optics" class="info-modal">
+  <h3>KAZAN 3800 光学与气象参数</h3>
+  <p>站点位于帕米尔高原东缘，全年可观测晴夜超过 240 晚。</p>
+  <ul class="modal-specs">
+    <li><span>主镜口径</span><strong>2.0 m 碳化硅主镜</strong></li>
+    <li><span>典型视宁度</span><strong>0.62 角秒（中位数）</strong></li>
+    <li><span>夜天光亮度</span><strong>21.85 mag/arcsec²</strong></li>
+    <li><span>圆顶开合时长</span><strong>45 秒对称双开</strong></li>
+  </ul>
+  <button class="cta-btn modal-close" data-close-dialog>关闭</button>
+</dialog>
+
+<dialog id="dlg-visit" class="info-modal">
+  <h3>暗夜驻留与观测申请</h3>
+  <p>面向高校天文团队、独立摄影师及科普研究者开放冬季与秋季窗口期。</p>
+  <ul class="modal-specs">
+    <li><span>常规开放季</span><strong>每年 9 月至次年 4 月</strong></li>
+    <li><span>单批驻留人数</span><strong>最多 6 人</strong></li>
+  </ul>
+  <button class="cta-btn primary modal-close" data-close-dialog>确认并返回</button>
+</dialog>
+
+<script src="../parallax-engine.js"></script>
+<script>
+  window.initParallaxStage({
+    scenes: [
+      { id: 'scene-1', panStartX: -1.2, panEndX: 1.2, midEndY: 6.5, nearEndX: 0 },
+      { id: 'scene-2', beatId: 'beat-2', panStartX: 1.4, panEndX: -1.4, midStartX: 2.2, midEndX: -1.5, nearStartX: 2.5, nearEndX: -1.2 },
+      { id: 'scene-3', beatId: 'beat-3', panStartX: -1.0, panEndX: 1.0, scaleStart: 1.05, scaleEnd: 1.15 },
+      { id: 'scene-4', beatId: 'beat-4', panStartX: 0.8, panEndX: -0.8, midEndY: 3.5, nearStartX: 1.8, nearEndX: -1.0 },
+    ],
+    transitions: [
+      { type: 'doors', start: 0.18, end: 0.30, leftId: 'wipe-doors-l', rightId: 'wipe-doors-r' },
+      { type: 'column-wipe', start: 0.46, end: 0.58, wipeId: 'wipe-col' },
+      { type: 'aperture-zoom', start: 0.70, end: 0.85 },
+    ],
+  });
+</script>
+</body>
+</html>

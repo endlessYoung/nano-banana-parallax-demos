@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深海 10900 · 马里亚纳分层纸雕图鉴</title>
+<link rel="stylesheet" href="../parallax-stage.css">
+<style>
+  :root {
+    --bg-base: #06182c;
+    --ink-main: #f3f6f7;
+    --cover-ink: #f3f6f7;
+    --cover-sub-ink: #bfe6ec;
+    --cover-tracking: 0.08em;
+    --header-ink: #f3f6f7;
+    --beat-ink: #f3f6f7;
+    --beat-body-ink: #ebf4f7;
+    --accent: #4adcc9;
+    --accent-ink: #071926;
+    --btn-bg: #102a44;
+    --btn-border: #1e4b6e;
+    --btn-ink: #f3f6f7;
+    --modal-bg: #08182b;
+    --modal-border: #1e425e;
+    --modal-ink: #f3f6f7;
+  }
+  /* Feathered radial veil behind top-left wordmark so bright cyan paper jellyfish never hurts WCAG contrast */
+  .brand-mark {
+    position: relative;
+    isolation: isolate;
+  }
+  .brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: -26px -44px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(4, 16, 30, 0.90) 0%, rgba(4, 16, 30, 0.72) 55%, transparent 100%);
+  }
+</style>
+</head>
+<body>
+<div id="stage-loader">正在加载 4K 纸雕深海图层...</div>
+
+<header id="corner-header" inert>
+  <button class="brand-mark" data-scroll-top>深海 10900</button>
+  <div class="header-actions">
+    <button class="cta-btn" data-open-dialog="dlg-depth">深度剖面</button>
+    <button class="cta-btn primary" data-open-dialog="dlg-species">深海物种录</button>
+  </div>
+</header>
+
+<div id="stage">
+  <div class="stage-canvas">
+    <!-- Scene 1: Sunlit Zone 0m -->
+    <section id="scene-1" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s1-scene-3840.webp" alt="透光海面水彩纸雕">
+      <div class="layer-cover-title">
+        <h1 class="cover-title">深海 10900</h1>
+        <div class="cover-sub">马里亚纳海沟分层纸雕下潜图鉴</div>
+      </div>
+      <img class="layer layer-mid" src="assets/layers/s1-mid-3840.webp" alt="三层毛边海浪纸雕">
+      <img class="layer layer-near" src="assets/layers/s1-near-3840.webp" alt="近景巨藻剪纸">
+    </section>
+
+    <!-- Scene 2: Twilight Zone 800m -->
+    <section id="scene-2" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s2-scene-3840.webp" alt="暮光带深蓝水彩与灯笼鱼群">
+      <img class="layer layer-mid" src="assets/layers/s2-mid-3840.webp" alt="玄武岩礁石纸雕">
+      <img class="layer layer-near" src="assets/layers/s2-near-3840.webp" alt="发光水母触须纸雕">
+    </section>
+
+    <!-- Scene 3: Abyssal Cave 4,000m -->
+    <section id="scene-3" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s3-scene-3840.webp" alt="深渊热液管虫群落">
+      <img class="layer layer-near" src="assets/layers/s3-near-3840.webp" alt="深海岩洞毛边纸雕孔径">
+    </section>
+
+    <!-- Scene 4: Challenger Deep 10,900m -->
+    <section id="scene-4" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s4-scene-3840.webp" alt="挑战者深渊热液与载人潜器">
+    </section>
+
+    <!-- Transition overlays -->
+    <img id="wipe-ledge" class="wipe-layer" src="assets/layers/w1-ledge-3840.webp" alt="">
+    <img id="wipe-canyon-l" class="wipe-layer" src="assets/layers/w2-canyon-left-3840.webp" alt="">
+    <img id="wipe-canyon-r" class="wipe-layer" src="assets/layers/w2-canyon-right-3840.webp" alt="">
+  </div>
+</div>
+
+<div class="copy-layer">
+  <article id="beat-2" class="copy-beat pos-top-right">
+    <h2>八百米暮光带的最后微光</h2>
+    <p>可见光在这里衰减至不足百分之一，水温跌至四摄氏度。灯笼鱼与水母依靠体表生物荧光完成捕食与信号交流。</p>
+  </article>
+
+  <article id="beat-3" class="copy-beat pos-center-top">
+    <h2>穿越四千米玄武岩裂谷</h2>
+    <p>阳光彻底消失后，海底热液喷口释放的硫化氢取代光合作用，撑起了一整套不依赖太阳的化学合成生态。</p>
+  </article>
+
+  <article id="beat-4" class="copy-beat pos-top-left">
+    <h2>抵达一万零九百米挑战者深渊</h2>
+    <p>此处静水压强超过一千一百个标准大气压，耐压钛球壳潜器在探照灯束下记录海沟底部的沉积与生命样本。</p>
+    <div class="beat-actions">
+      <button class="cta-btn primary" data-open-dialog="dlg-depth">查看深度剖面</button>
+      <button class="cta-btn" data-open-dialog="dlg-species">翻阅物种录</button>
+    </div>
+  </article>
+</div>
+
+<div id="scroll-track" aria-hidden="true"></div>
+
+<dialog id="dlg-depth" class="info-modal">
+  <h3>马里亚纳海沟垂向环境剖面</h3>
+  <p>随着下潜深度增加，静水压强每十米约上升一个大气压。</p>
+  <ul class="modal-specs">
+    <li><span>阳光带（0–200 m）</span><strong>22 °C · 20 atm</strong></li>
+    <li><span>暮光带（200–1,000 m）</span><strong>4 °C · 100 atm</strong></li>
+    <li><span>深渊带（4,000 m）</span><strong>1.8 °C · 400 atm</strong></li>
+    <li><span>挑战者深渊（10,900 m）</span><strong>1.5 °C · 1,100 atm</strong></li>
+  </ul>
+  <button class="cta-btn modal-close" data-close-dialog>关闭</button>
+</dialog>
+
+<dialog id="dlg-species" class="info-modal">
+  <h3>深海代表物种录</h3>
+  <p>高压与低温塑造了高度特化的深海生物形态。</p>
+  <ul class="modal-specs">
+    <li><span>灯笼鱼（Myctophidae）</span><strong>800 m · 昼夜垂直洄游</strong></li>
+    <li><span>巨型管虫（Riftia）</span><strong>4,000 m · 化能自养共生</strong></li>
+    <li><span>马里亚纳狮子鱼</span><strong>8,100 m · 软骨耐压结构</strong></li>
+  </ul>
+  <button class="cta-btn primary modal-close" data-close-dialog>确认并返回</button>
+</dialog>
+
+<script src="../parallax-engine.js"></script>
+<script>
+  window.initParallaxStage({
+    scenes: [
+      { id: 'scene-1', panStartY: 1.2, panEndY: -1.5, midEndY: 7.0 },
+      { id: 'scene-2', beatId: 'beat-2', panStartY: 1.5, panEndY: -1.5, midStartX: -1.5, midEndX: 1.5, nearStartY: 2.0, nearEndY: -4.5 },
+      { id: 'scene-3', beatId: 'beat-3', panStartY: 1.0, panEndY: -1.0, scaleStart: 1.05, scaleEnd: 1.15 },
+      { id: 'scene-4', beatId: 'beat-4', panStartY: 0.8, panEndY: -0.8, midEndY: 3.5 },
+    ],
+    transitions: [
+      { type: 'horizontal-dive', start: 0.18, end: 0.30, wipeId: 'wipe-ledge' },
+      { type: 'doors', start: 0.46, end: 0.58, leftId: 'wipe-canyon-l', rightId: 'wipe-canyon-r' },
+      { type: 'aperture-zoom', start: 0.70, end: 0.85 },
+    ],
+  });
+</script>
+</body>
+</html>

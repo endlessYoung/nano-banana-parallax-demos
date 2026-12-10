@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青窑 · 景德镇柴烧陶艺工坊</title>
+<link rel="stylesheet" href="../parallax-stage.css">
+<style>
+  :root {
+    --bg-base: #dde4e6;
+    --ink-main: #1d1a16;
+    --font-display: Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif;
+    --cover-ink: #1d1a16;
+    --cover-sub-ink: #3c362e;
+    --cover-tracking: 0.14em;
+    --header-ink: #1d1a16;
+    --beat-ink: #1d1a16;
+    --beat-body-ink: #332e27;
+    --accent: #8f472a;
+    --accent-ink: #faf7f0;
+    --btn-bg: #ebe5da;
+    --btn-border: #d5cdc0;
+    --btn-ink: #1d1a16;
+    --modal-bg: #f6f3ec;
+    --modal-border: #d2c9bc;
+    --modal-ink: #1d1a16;
+  }
+  /* Scene 3 is dark kiln interior, switch beat-3 and header brand mark to crisp warm ivory ink */
+  #beat-3 h2 { color: #f6efe3; }
+  #beat-3 p { color: #e2d5c1; }
+  #corner-header[data-scene="scene-3"] .brand-mark { color: #f6efe3; }
+</style>
+</head>
+<body>
+<div id="stage-loader">正在加载 4K 工坊图层...</div>
+
+<header id="corner-header" inert>
+  <button class="brand-mark" data-scroll-top>青窑 QINGYAO</button>
+  <div class="header-actions">
+    <button class="cta-btn" data-open-dialog="dlg-craft">烧制纪实</button>
+    <button class="cta-btn primary" data-open-dialog="dlg-catalog">器物名录</button>
+  </div>
+</header>
+
+<div id="stage">
+  <div class="stage-canvas">
+    <!-- Scene 1: Cover with Z-sandwiched serif title -->
+    <section id="scene-1" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s1-scene-3840.webp" alt="江南青瓦晨雾院落">
+      <div class="layer-cover-title">
+        <h1 class="cover-title">青窑</h1>
+        <div class="cover-sub">景德镇松柴龙窑手造器物</div>
+      </div>
+      <img class="layer layer-mid" src="assets/layers/s1-mid-3840.webp" alt="风化杉木门框与门槛">
+      <img class="layer layer-near" src="assets/layers/s1-near-3840.webp" alt="近景翠竹枝叶">
+    </section>
+
+    <!-- Scene 2: Sunlit pottery studio -->
+    <section id="scene-2" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s2-scene-3840.webp" alt="石灰素墙与拉坯车间">
+      <img class="layer layer-mid" src="assets/layers/s2-mid-3840.webp" alt="木质拉坯转盘与湿润素坯">
+      <img class="layer layer-near" src="assets/layers/s2-near-3840.webp" alt="悬挂麻绳与修坯木刀">
+    </section>
+
+    <!-- Scene 3: Brick kiln archway aperture (100% Flow photography) -->
+    <section id="scene-3" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s3-scene-3840.webp" alt="松柴窑火与层叠匣钵">
+      <img class="layer layer-near" src="assets/layers/s3-near-3840.webp" alt="红砖柴窑拱门">
+    </section>
+
+    <!-- Scene 4: Rain-washed courtyard tea table (100% Flow photography) -->
+    <section id="scene-4" class="scene">
+      <img class="layer layer-scene" src="assets/layers/s4-scene-3840.webp" alt="雨后青石庭院">
+      <img class="layer layer-mid" src="assets/layers/s4-mid-3840.webp" alt="天青釉茶器木案">
+    </section>
+
+    <!-- Transition overlays -->
+    <img id="wipe-curtain" class="wipe-layer" src="assets/layers/w1-curtain-3840.webp" alt="">
+    <img id="wipe-col" class="wipe-layer" src="assets/layers/w2-column-3840.webp" alt="">
+  </div>
+</div>
+
+<div class="copy-layer">
+  <article id="beat-2" class="copy-beat pos-top-left">
+    <h2>原矿陶泥在慢轮上定型</h2>
+    <p>取自本地风化瓷石，经水碓粉碎与三年陈腐。素坯在阴凉木架上自然失水，保留手工拉坯的细微弦纹。</p>
+  </article>
+
+  <article id="beat-3" class="copy-beat pos-center-top">
+    <h2>三十六小时松柴持续升温</h2>
+    <p>老红砖砌筑的龙窑在 1310 度高温下自然落灰，草木灰与矿物釉面融合出每一件都不同的天青肌理。</p>
+  </article>
+
+  <article id="beat-4" class="copy-beat pos-top-left">
+    <h2>开窑后的七日退火与日常使用</h2>
+    <p>器物经过完整自然冷却后开匣拣选，工坊按季度开放小批量茶器陈列与现场试茶。</p>
+    <div class="beat-actions">
+      <button class="cta-btn primary" data-open-dialog="dlg-catalog">浏览当季器物</button>
+      <button class="cta-btn" data-open-dialog="dlg-craft">查看烧制参数</button>
+    </div>
+  </article>
+</div>
+
+<div id="scroll-track" aria-hidden="true"></div>
+
+<dialog id="dlg-craft" class="info-modal">
+  <h3>松柴龙窑烧制记录</h3>
+  <p>每窑耗用三年干松木约六吨，全程人工看火测温。</p>
+  <ul class="modal-specs">
+    <li><span>最高烧成温度</span><strong>1310 °C（还原焰）</strong></li>
+    <li><span>持续投柴时长</span><strong>36 小时</strong></li>
+    <li><span>自然冷却周期</span><strong>7 天</strong></li>
+    <li><span>单窑成品率</span><strong>约 38%</strong></li>
+  </ul>
+  <button class="cta-btn modal-close" data-close-dialog>关闭</button>
+</dialog>
+
+<dialog id="dlg-catalog" class="info-modal">
+  <h3>当季开窑器物名录</h3>
+  <p>所有器物均附窑位编号与烧成批次记录，支持到坊自取。</p>
+  <ul class="modal-specs">
+    <li><span>天青釉手执壶</span><strong>180 ml · 编号 QY-14</strong></li>
+    <li><span>松灰落渣品茗杯</span><strong>65 ml · 编号 QY-22</strong></li>
+  </ul>
+  <button class="cta-btn primary modal-close" data-close-dialog>确认并返回</button>
+</dialog>
+
+<script src="../parallax-engine.js"></script>
+<script>
+  window.initParallaxStage({
+    scenes: [
+      { id: 'scene-1', panStartX: -1.0, panEndX: 1.0, midEndY: 5.8 },
+      { id: 'scene-2', beatId: 'beat-2', panStartX: 1.2, panEndX: -1.2, midStartX: 2.0, midEndX: -1.5 },
+      { id: 'scene-3', beatId: 'beat-3', panStartX: -0.9, panEndX: 0.9, scaleStart: 1.04, scaleEnd: 1.14 },
+      { id: 'scene-4', beatId: 'beat-4', panStartX: 0.8, panEndX: -0.8, midEndY: 3.0 },
+    ],
+    transitions: [
+      { type: 'curtain-lift', start: 0.18, end: 0.30, wipeId: 'wipe-curtain' },
+      { type: 'column-wipe', start: 0.46, end: 0.58, wipeId: 'wipe-col' },
+      { type: 'aperture-zoom', start: 0.70, end: 0.85 },
+    ],
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nano Banana Parallax · 4K 2.5D 视差叙事 Demo 展厅</title>
+<style>
+  :root {
+    --bg: #faf9f5;
+    --surface: #ffffff;
+    --ink: #141413;
+    --muted: #5c5a54;
+    --border: #e6e3d8;
+    --accent: #d97757;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .lead {
+    max-width: 680px;
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #cfc9b8;
+    box-shadow: 0 16px 36px rgba(20, 20, 19, 0.08);
+  }
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #141413;
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .card:hover .thumb img {
+    transform: scale(1.04);
+  }
+  .badge {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(20, 20, 19, 0.72);
+    color: #faf9f5;
+    backdrop-filter: blur(8px);
+  }
+  .body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    flex: 1;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+  }
+  footer a {
+    color: var(--ink);
+    text-underline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">4K Multi-Plane 2.5D Scroll Storytelling</div>
+    <h1>Nano Banana Parallax Demo 展厅</h1>
+    <p class="lead">
+      基于 Google 开源 <code style="font-size:0.92em;color:#9a4a2e">nano-banana-parallax</code> 工程架构打造的三套 4K 分层 2.5D 视差叙事网站。支持桌面端滚轮推进、鼠标跟随三平面反向视差、单向物理转场与原生弹窗交互。
+    </p>
+
+    <section class="grid">
+      <a class="card" href="./kazan-3800/">
+        <div class="thumb">
+          <img src="./kazan-3800/assets/layers/s1-scene-3840.webp" alt="帕米尔暗夜观测站">
+          <span class="badge">Demo A · 高原摄影</span>
+        </div>
+        <div class="body">
+          <h2>帕米尔 3800 · 暗夜天文观测站</h2>
+          <p>首屏雪峰穹顶 Z 轴夹心大标题、对开金属圆顶门转场、石柱剪影遮挡与望远镜目镜穿洞缩放至银河极夜。</p>
+          <div class="meta">
+            <span>4 幕 · 11 个 4K 分层</span>
+            <span>进入体验 →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="./qingyao-kiln/">
+        <div class="thumb">
+          <img src="./qingyao-kiln/assets/layers/s1-scene-3840.webp" alt="青窑古镇柴烧陶艺工坊">
+          <span class="badge">Demo B · 35mm 纪实</span>
+        </div>
+        <div class="body">
+          <h2>青窑 · 景德镇柴烧陶艺工坊</h2>
+          <p>竹叶前景与陶坯中景的暖调光影层次、亚麻门帘向上掀起转场、砖柱单向擦除与龙窑观察孔穿洞入窑。</p>
+          <div class="meta">
+            <span>4 幕 · 12 个 4K 分层</span>
+            <span>进入体验 →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="./mariana-10900/">
+        <div class="thumb">
+          <img src="./mariana-10900/assets/layers/s1-scene-3840.webp" alt="马里亚纳分层纸雕图鉴">
+          <span class="badge">Demo C · 手工纸雕</span>
+        </div>
+        <div class="body">
+          <h2>深海 10900 · 马里亚纳纸雕图鉴</h2>
+          <p>手工水彩棉纸微距纸雕质感，从阳光带巨藻海浪、暮光带水母灯笼鱼一路下潜至一万零九百米挑战者深渊。</p>
+          <div class="meta">
+            <span>4 幕 · 11 个 4K 分层</span>
+            <span>进入体验 →</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      <span>交互提示：建议在桌面端浏览，上下滚动页面并轻移鼠标体验 2.5D 景深视差。</span>
+      <span>Architecture reference: <a href="https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax" target="_blank" rel="noopener">google-gemini/demolab · nano-banana-parallax</a></span>
+    </footer>
+  </main>
+</body>
+</html>
